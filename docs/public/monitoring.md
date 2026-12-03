@@ -15,13 +15,13 @@ To access the dashboard, navigate to the Grafana server and log in using the pro
 
 ## Metrics
 
-The Metrix covers the following:
+The metrics cover the following:
 
 * [Hive-Metastore Overview](#hive-metastore-overview)
 * [CPU Usage](#cpu-usage) 
 * [Memory Usage](#memory-usage)
 * [JVM](#jvm)
-* [Disk Space Usage](#disk-space-usage)
+* [Disk I/O](#disk-io)
 * [Network](#network)
 * [Data](#data)
 
@@ -34,17 +34,16 @@ This section describes the Qubership Hive-Metastore overall state.
 #### Hive-Metastore Status
 
 This section displays the Qubership Hive-Metastore health status.  
-In case of several replicas, the status is "UP" if one of the pods is in the "Running" phase.  
-This approach is based on the fact that only one of the replicas is always active.
+In case of several replicas, the status is "UP" if at least one replica is available.
 
-#### Active Replicas Count
+#### Active Replicas
 
-This displays the number of Qubership Hive-Metastore running pods.  
-Only one pod, which is the leader, is active.
+This displays the number of running Qubership Hive-Metastore pods.  
+In the HA deployment scheme, all replicas run in parallel.
 
 #### Pods Count
 
-This displays the number of pods in the namespace.
+This displays the number of Qubership Hive-Metastore pods in the namespace.
 
 #### Pod Status
 
@@ -60,13 +59,13 @@ The possible values are:
 
 ### CPU Usage
 
-This displays the CPU consumption in Qubership Hive-Metastore pods based on the metrics collected from the docker.
+This displays the CPU consumption in Qubership Hive-Metastore pods based on the metrics collected from the container runtime (kubelet/cAdvisor).
 
 ![CPU](/docs/internal/images/hive_metastore_cpu.png)
 
 ### Memory Usage
 
-This displays the memory consumption in Qubership Hive-Metastore pods based on the metrics collected from the docker.
+This displays the memory consumption in Qubership Hive-Metastore pods based on the metrics collected from the container runtime (kubelet/cAdvisor).
 
 ![alt text](/docs/internal/images/hive_metastore_memory.png "Memory")
 
@@ -82,15 +81,15 @@ This section displays the JVM heap usage by Qubership Hive-Metastore.
 
 #### Threads
 
-This section displays the threads rate per second by Qubership Hive-Metastore.
+This section displays the current and peak thread counts and the thread creation rate of Qubership Hive-Metastore.
 
 #### GC Time
 
-This section displays the garbage collection time rate per second by Qubership Hive-Metastore.
+This section displays the rate of time spent in garbage collection (milliseconds per second) by Qubership Hive-Metastore.
 
-### Disk Space Usage
+### Disk I/O
 
-This section displays the disk usage for Qubership Hive-Metastore pods.
+This section displays disk I/O utilization and IOPS for Qubership Hive-Metastore pods.
 
 ![Disk](/docs/internal/images/hive_metastore_space.png)
 
@@ -100,7 +99,7 @@ This section displays the network information.
 
 ![Network](/docs/internal/images/hive-metastore_network.png)
 
-### Open Connection
+#### Open Connection
 
 This section displays open connections to Qubership Hive-Metastore.
 
@@ -124,9 +123,9 @@ This section describes the Qubership Hive-Metastore data state.
 
 #### DB
 
-This displays the count DB (databases) of the Qubership Hive-Metastore. 
-Count DB - The total number of databases created.
-Delete DB - The number of deleted databases over a period of time. 
+This displays the number of databases in Qubership Hive-Metastore. 
+Count DB - The current number of databases.
+Delete DB - The cumulative number of database delete operations since Hive-Metastore started.
 
 # Prometheus Rules
 
@@ -152,4 +151,4 @@ If some of the Qubership Hive-Metastore pods go down, Prometheus fires an alert.
 
 ### Hive-Metastore is Down
 
-If none of the Qubership Hive-Metastore pods are in the 'Running' phase, Prometheus fires an alert notifying that the operator is down.
+If none of the Qubership Hive-Metastore pods are in the 'Running' phase, Prometheus fires an alert notifying that Hive-Metastore is down.
