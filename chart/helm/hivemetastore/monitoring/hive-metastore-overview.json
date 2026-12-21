@@ -2016,7 +2016,7 @@
           "disableTextWrap": false,
           "editorMode": "builder",
           "exemplar": false,
-          "expr": "count_db{namespace=\"$namespace\", pod=\"$pod\"}",
+          "expr": "max(count_db{namespace=\"$namespace\"})",
           "format": "time_series",
           "fullMetaSearch": false,
           "includeNullMetadata": true,
@@ -2035,7 +2035,7 @@
           "disableTextWrap": false,
           "editorMode": "builder",
           "exemplar": false,
-          "expr": "delete_total_count_db{namespace=\"$namespace\", pod=\"$pod\"}",
+          "expr": "max(delete_total_count_db{namespace=\"$namespace\"})",
           "format": "time_series",
           "fullMetaSearch": false,
           "hide": false,
@@ -2204,32 +2204,6 @@
         "refresh": 2,
         "skipUrlSync": false,
         "type": "interval"
-      },
-      {
-        "current": {
-          "selected": false,
-          "text": "hive-metastore-6f4c449967-dngnw",
-          "value": "hive-metastore-6f4c449967-dngnw"
-        },
-        "datasource": {
-          "type": "prometheus",
-          "uid": "${datasource}"
-        },
-        "definition": "label_values(kube_pod_info{cluster=\"$cluster\", namespace=\"$namespace\"},exported_pod)",
-        "hide": 0,
-        "includeAll": false,
-        "multi": false,
-        "name": "pod",
-        "options": [],
-        "query": {
-          "query": "label_values(kube_pod_info{cluster=\"$cluster\", namespace=\"$namespace\"},exported_pod)",
-          "refId": "PrometheusVariableQueryEditor-VariableQuery"
-        },
-        "refresh": 1,
-        "regex": "hive-metastore.*",
-        "skipUrlSync": false,
-        "sort": 0,
-        "type": "query"
       }
     ]
   },
