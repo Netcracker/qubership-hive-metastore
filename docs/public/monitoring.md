@@ -11,7 +11,7 @@ This section describes the Qubership Hive-Metastore monitoring dashboard.
 
 ![Dashboard Variables](/docs/internal/images/hive_metastore_dashboard_variables.png)
 
-To access the dashboard, navigate to the Grafana server and log in using the provided credentials. Select the Hive-Metastore dashboard and select the `namespace`. Select the operator's `pod` and select the time range.
+To access the dashboard, navigate to the Grafana server and log in using the provided credentials. Select the Hive-Metastore dashboard, select the `namespace`, and select the time range.
 
 ## Metrics
 
