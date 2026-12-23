@@ -18,7 +18,14 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
-  "links": [],
+  "links": [
+    {
+      "title": "Hive Metastore Monitoring Documentation",
+      "type": "link",
+      "url": "https://github.com/Netcracker/qubership-hive-metastore/blob/main/docs/public/monitoring.md",
+      "targetBlank": true
+    }
+  ],
   "liveNow": false,
   "panels": [
     {
