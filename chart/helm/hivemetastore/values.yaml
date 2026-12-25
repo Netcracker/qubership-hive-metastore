@@ -184,6 +184,7 @@ hiveInitJob:
   enabled: true
   upgradeSchema: false
   cleanupDB: false
+  priorityClassName: ~
   initAnnotations:
     "helm.sh/hook": pre-install, pre-upgrade
     "helm.sh/hook-weight": "-10"
@@ -200,6 +201,7 @@ s3InitJob:
   enabled: false
   awsSigV4: "aws:sigv4:us-east-2:s3"
   disableTLSValidation: false
+  priorityClassName: ~
   initAnnotations:
     "helm.sh/hook": pre-install, pre-upgrade
     "helm.sh/hook-weight": "-10"

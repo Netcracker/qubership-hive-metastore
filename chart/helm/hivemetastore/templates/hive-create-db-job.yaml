@@ -30,6 +30,9 @@ spec:
       labels:
         {{- include "all_objects_labels" . | nindent 8 }}
     spec:
+      {{- if .Values.hiveInitJob.priorityClassName }}
+      priorityClassName: {{ .Values.hiveInitJob.priorityClassName }}
+      {{- end }}
       securityContext:
         {{- include "hive-metastore.podSecurityContext" . | nindent 8 }}
       volumes:
