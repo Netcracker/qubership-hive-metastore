@@ -83,6 +83,11 @@
       "description": "Override for the full chart release name.",
       "default": "hive-metastore"
     },
+    "componentLabel": {
+      "type": "string",
+      "description": "Value for the app.kubernetes.io/component label.",
+      "default": "hive-metastore"
+    },
     "replicaCount": {
       "type": "integer",
       "description": "Number of Hive Metastore replicas.",
@@ -124,6 +129,14 @@
     "podAnnotations": {
       "type": "object",
       "description": "Annotations to add to the Hive Metastore Pod.",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "default": {}
+    },
+    "labels": {
+      "type": "object",
+      "description": "Additional labels to add to the Hive Metastore resources.",
       "additionalProperties": {
         "type": "string"
       },
@@ -224,6 +237,11 @@
               "type": "boolean",
               "description": "The parameter to integrate cert-manager.",
               "default": false
+            },
+            "duration": {
+              "type": "integer",
+              "description": "Validity duration of generated certificates in days.",
+              "default": 365
             },
             "secretName": {
               "type": "string",
@@ -371,6 +389,11 @@
       "type": "object",
       "description": "This parameter allows you to specify the preferences for placing hearths on cluster nodes.",
       "default": {}
+    },
+    "topologySpreadConstraints": {
+      "type": "array",
+      "description": "Topology spread constraints to control how Hive Metastore pods are spread across the cluster.",
+      "default": []
     },
     "secretMounts": {
       "type": "array",

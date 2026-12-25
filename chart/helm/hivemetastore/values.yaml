@@ -22,9 +22,9 @@ image:
   # Overrides the image tag whose default is the chart appVersion.
   tag: main
 
-imagePullSecrets: []
 nameOverride: "hive-metastore"
 fullnameOverride: "hive-metastore"
+componentLabel: "hive-metastore"
 
 replicaCount: 1
 
@@ -40,6 +40,7 @@ serviceAccount:
   name: ""
 
 podAnnotations: {}
+labels: {}
 
 podSecurityContext:
   fsGroup: 10002
@@ -76,6 +77,7 @@ tls:
   serverSideTls: false
   generateCerts:
     enabled: false
+    duration: 365
     secretName: hive-metastore-cm-cert
     clusterIssuerName: ~
     keystores:
@@ -164,6 +166,8 @@ tolerations: []
 
 affinity: {}
 
+topologySpreadConstraints: []
+
 secretMounts: []
 #  - name: metastore-cm-cert
 #    secretName: hive-metastore-cm-cert
@@ -180,7 +184,6 @@ hiveInitJob:
   enabled: true
   upgradeSchema: false
   cleanupDB: false
-  priorityClassName: ~
   initAnnotations:
     "helm.sh/hook": pre-install, pre-upgrade
     "helm.sh/hook-weight": "-10"
@@ -197,7 +200,6 @@ s3InitJob:
   enabled: false
   awsSigV4: "aws:sigv4:us-east-2:s3"
   disableTLSValidation: false
-  priorityClassName: ~
   initAnnotations:
     "helm.sh/hook": pre-install, pre-upgrade
     "helm.sh/hook-weight": "-10"
