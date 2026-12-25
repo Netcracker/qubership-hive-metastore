@@ -58,21 +58,6 @@
         }
       }
     },
-    "imagePullSecrets": {
-      "type": "array",
-      "description": "Optional image pull secrets for accessing private container registries.",
-      "default": [],
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Name of the imagePullSecret."
-          }
-        }
-      }
-    },
     "nameOverride": {
       "type": "string",
       "description": "Override for the chart release name.",
@@ -420,14 +405,6 @@
           "description": "Enables the Hive metastore database cleanup. The database, the user along with it's grants will be dropped.",
           "default": false
         },
-        "priorityClassName": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Priority class name for init job.",
-          "default": null
-        },
         "initAnnotations": {
           "type": "object",
           "description": "The database init job annotations.",
@@ -475,14 +452,6 @@
           "type": "boolean",
           "description": "Disables TLS certificate validation for S3 storage in the job.",
           "default": false
-        },
-        "priorityClassName": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Priority class name for init job",
-          "default": null
         },
         "initAnnotations": {
           "type": "object",
