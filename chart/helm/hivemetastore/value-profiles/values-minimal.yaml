@@ -1,0 +1,15 @@
+# Minimal deployment: required parameters only, no resources.
+hive:
+  user: hive
+  password: hive-password
+  db: metastore
+
+s3:
+  endpoint: http://minio.svc:9000
+  accessKey: minio
+  secretKey: minio-secret
+  warehouseDir: s3a://warehouse/hive
+
+postgres:
+  adminUser: postgres
+  adminPassword: postgres-password
