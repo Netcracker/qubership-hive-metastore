@@ -1,0 +1,118 @@
+# Maximum set of options that covers most deployment cases.
+replicaCount: 2
+priorityClassName: platform-medium
+
+podAnnotations:
+  example.com/pod: hive-metastore
+
+monitoring:
+  enabled: true
+  interval: 30s
+
+prometheusRules:
+  alert:
+    enabled: true
+    cpuThreshold: 85
+    memoryThreshold: 85
+
+serviceAccount:
+  create: true
+  annotations:
+    example.com/service-account: hive-metastore
+
+service:
+  type: ClusterIP
+  port: 9083
+
+hiveMetastore:
+  resources:
+    limits:
+      cpu: "1"
+      memory: 2Gi
+    requests:
+      cpu: 500m
+      memory: 512Mi
+
+livenessProbe:
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 6
+
+readinessProbe:
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 6
+
+nodeSelector:
+  kubernetes.io/os: linux
+
+tolerations:
+  - key: dedicated
+    operator: Equal
+    value: bigdata
+    effect: NoSchedule
+
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          topologyKey: kubernetes.io/hostname
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: hive-metastore
+
+tls:
+  enabled: true
+  serverSideTls: true
+  generateCerts:
+    enabled: true
+    secretName: hive-metastore-cm-cert
+    clusterIssuerName: platform-ca
+    subjectAlternativeName:
+      additionalDnsNames:
+        - hive-metastore.example.com
+
+extraSecrets:
+  custom-truststore:
+    stringData: |
+      ca.crt: |
+        -----BEGIN CERTIFICATE-----
+        PLACEHOLDER
+        -----END CERTIFICATE-----
+
+env:
+  - name: HADOOP_HEAPSIZE
+    value: "768"
+
+hiveInitJob:
+  enabled: true
+  upgradeSchema: true
+  cleanupDB: false
+
+s3InitJob:
+  enabled: true
+  awsSigV4: "aws:sigv4:us-east-2:s3"
+  disableTLSValidation: false
+
+hive:
+  user: hive
+  password: hive-password
+  db: metastore
+
+s3:
+  endpoint: https://s3.example.com
+  accessKey: minio
+  secretKey: minio-secret
+  warehouseDir: s3a://warehouse/hive
+
+postgres:
+  host: pg-patroni.postgres.svc
+  port: 5432
+  driver: org.postgresql.Driver
+  adminUser: postgres
+  adminPassword: postgres-password
+  psqlParams: "sslmode=verify-ca"
+  jdbcParams: "ssl=true,sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory"

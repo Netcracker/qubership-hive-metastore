@@ -1,0 +1,95 @@
+# SaaS deployment: Qubership platform integration parameters.
+PAAS_PLATFORM: k8s
+
+monitoring:
+  enabled: true
+  interval: 60s
+
+prometheusRules:
+  alert:
+    enabled: true
+    cpuThreshold: 90
+    memoryThreshold: 90
+
+serviceAccount:
+  create: true
+
+service:
+  type: ClusterIP
+  port: 9083
+
+podSecurityContext:
+  fsGroup: 10002
+
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 10002
+  runAsGroup: 10002
+
+hiveMetastore:
+  resources:
+    limits:
+      cpu: "1"
+      memory: 2Gi
+    requests:
+      cpu: 500m
+      memory: 512Mi
+
+hiveInitJob:
+  enabled: true
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 300m
+      memory: 300Mi
+
+s3InitJob:
+  enabled: true
+  resources:
+    limits:
+      cpu: 50m
+      memory: 64Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+
+tls:
+  enabled: true
+  serverSideTls: true
+  generateCerts:
+    enabled: true
+    secretName: hive-metastore-cm-cert
+    clusterIssuerName: platform-ca
+    keystores:
+      jks:
+        create: true
+    subjectAlternativeName:
+      additionalDnsNames:
+        - hive-metastore.example.com
+
+hive:
+  user: hive
+  password: hive-password
+  db: metastore
+
+s3:
+  endpoint: https://s3.example.com
+  accessKey: minio
+  secretKey: minio-secret
+  warehouseDir: s3a://warehouse/hive
+
+postgres:
+  host: pg-patroni.postgres.svc
+  port: 5432
+  driver: org.postgresql.Driver
+  adminUser: postgres
+  adminPassword: postgres-password
