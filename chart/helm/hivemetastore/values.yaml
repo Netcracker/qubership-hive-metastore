@@ -22,9 +22,10 @@ image:
   # Overrides the image tag whose default is the chart appVersion.
   tag: main
 
-imagePullSecrets: []
 nameOverride: "hive-metastore"
 fullnameOverride: "hive-metastore"
+componentLabel: "hive-metastore"
+PAAS_PLATFORM: "KUBERNETES"
 
 replicaCount: 1
 
@@ -40,6 +41,7 @@ serviceAccount:
   name: ""
 
 podAnnotations: {}
+labels: {}
 
 podSecurityContext:
   fsGroup: 10002
@@ -76,6 +78,7 @@ tls:
   serverSideTls: false
   generateCerts:
     enabled: false
+    duration: 365
     secretName: hive-metastore-cm-cert
     clusterIssuerName: ~
     keystores:
@@ -163,6 +166,8 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+
+topologySpreadConstraints: []
 
 secretMounts: []
 #  - name: metastore-cm-cert
